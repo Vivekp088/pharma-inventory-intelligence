@@ -1,5 +1,24 @@
 # Pharma inventory intelligence
 
+[Launch Lot Ledger](https://vivekp088.github.io/apps/inventory/) · [All applications](https://vivekp088.github.io/apps/)
+
+Reconcile stock, holds and expiry dates before allocating an order across lots.
+
+### Browser workflow
+
+Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+
+Use fictional inventory. Allocation takes the earliest expiry first and skips held lots and lots expiring today or earlier. Short orders fail in full. Each order needs a unique reference. Educational use only.
+
+Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+
+The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+
+Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+
+---
+
+
 A SQLite command-line application for reconciling physical stock against units available to allocate. This is an educational model with fictional lot IDs. It is not qualified for regulated use, patient care or dispensing.
 
 ## Reproduce a shortage
