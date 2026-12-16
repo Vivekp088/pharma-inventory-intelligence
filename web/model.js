@@ -3,23 +3,73 @@ const model = {
   id: "inventory",
   refresh: true,
   start: () => ({ rows: [], issues: [] }),
-  options: (s, k) => (k === "sku" ? [...new Set(s.rows.map((r) => r.sku))] : s.rows.map((r) => r.id)),
+  options: (s, k) =>
+    k === "sku"
+      ? [...new Set(s.rows.map((r) => r.sku))]
+      : s.rows.map((r) => r.id),
   actions: {
     add: {
       title: "Receive",
-      fields: { id: "Lot:id", sku: "SKU:id", units: "Units:int", expires: "Expiry:date" },
+      fields: {
+        id: "Lot:id",
+        sku: "SKU:id",
+        units: "Units:int",
+        expires: "Expiry:date",
+      },
       apply(s, d, at) {
         unique(s.rows, d.id);
+        check(
+          !s.rows.some((x) => x.barcode === d.id.toUpperCase()),
+          "Barcode conflict",
+        );
         check(
           d.units > 0 && d.units <= 1000000000 && d.expires > day(at),
           "Use 1 to 1 billion units and a future expiry.",
         );
-        s.rows.push({ ...d, held: false });
+        s.rows.push({ ...d, held: false, barcode: "", bin: "", operator: "" });
+      },
+    },
+    label: {
+      title: "Assign label",
+      fields: {
+        id: "Lot:ref",
+        barcode: "Barcode:id",
+        bin: "Storage bin:id",
+        operator: "Operator:id",
+      },
+      apply(s, d) {
+        const lot = lookup(s.rows, d.id),
+          code = d.barcode.toUpperCase();
+        check(
+          /^[A-Z0-9-]{3,24}$/.test(code),
+          "Use 3 to 24 letters, digits or hyphens",
+        );
+        check(
+          !s.rows.some(
+            (x) =>
+              x.id !== lot.id &&
+              (x.barcode === code || x.id.toUpperCase() === code),
+          ),
+          "Barcode already assigned",
+        );
+        check(
+          !lot.barcode || lot.barcode === code,
+          "Use the existing barcode to move bins",
+        );
+        Object.assign(lot, {
+          barcode: code,
+          bin: d.bin.toUpperCase(),
+          operator: d.operator,
+        });
       },
     },
     hold: {
       title: "Hold or release",
-      fields: { id: "Lot:ref", state: "Action:pick:hold|release", reason: "Reason" },
+      fields: {
+        id: "Lot:ref",
+        state: "Action:pick:hold|release",
+        reason: "Reason",
+      },
       apply(s, d) {
         const r = lookup(s.rows, d.id);
         check(r.held !== (d.state === "hold"), "Already in this state");
@@ -28,13 +78,20 @@ const model = {
     },
     issue: {
       title: "Allocate",
-      fields: { sku: "SKU:ref:sku", units: "Units:int", order: "Order reference:id" },
+      fields: {
+        sku: "SKU:ref:sku",
+        units: "Units:int",
+        order: "Order reference:id",
+      },
       apply(s, d, at) {
         check(!s.issues.some((r) => r.order === d.order), "Duplicate order");
         check(d.units > 0, "Enter positive units");
         const lots = s.rows
           .filter((r) => r.sku === d.sku && usable(r, day(at)))
-          .sort((a, b) => a.expires.localeCompare(b.expires) || (a.id < b.id ? -1 : 1));
+          .sort(
+            (a, b) =>
+              a.expires.localeCompare(b.expires) || (a.id < b.id ? -1 : 1),
+          );
         const gap = d.units - total(lots, "units");
         check(gap <= 0, "Short by " + gap + " units. Nothing allocated.");
         let left = d.units;

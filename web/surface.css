@@ -1,0 +1,139 @@
+body {
+  background: var(--page);
+  color: #232839;
+  color-scheme: light;
+}
+body p,
+body label,
+body td,
+body span,
+body th,
+body #location,
+body #stats b {
+  color: #323953;
+}
+body section,
+body details,
+body aside,
+body #stats div,
+body button,
+body input,
+body select,
+body th,
+body #actions button {
+  background: white;
+  color: #232839;
+  border-color: #c7d1dd;
+}
+body button:hover,
+body button[aria-pressed="true"],
+body button.primary,
+body #entry button {
+  background: var(--a);
+  color: white;
+}
+header {
+  margin-bottom: 20px;
+  border-color: #c7d1dd;
+}
+body h1 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+main,
+section,
+article,
+div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body td,
+body th {
+  border-color: #ccd4dc;
+}
+body tbody tr:hover {
+  background: #e4e9ef;
+}
+body {
+  --page: #f4f4ee;
+  --a: #095c49 !important;
+}
+#warehouse {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 35%);
+  gap: 3vw;
+  margin: 20px 0;
+}
+#station {
+  border-top: 5px solid #d69625;
+  border-radius: 4px;
+}
+#scan {
+  margin-bottom: 24px;
+}
+#scan input {
+  flex: 1;
+  min-width: 160px;
+}
+#bins button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 18px;
+}
+#bins {
+  max-height: 480px;
+  overflow: auto;
+}
+#sticker {
+  text-align: center;
+  color: black;
+  border: 1px dashed;
+  padding: 12px;
+  margin: 14px 0;
+}
+#barcode {
+  max-width: 100%;
+  height: auto;
+}
+#assignLabel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+#assignLabel label {
+  min-width: 0;
+}
+#station button {
+  font-size: 14px;
+}
+#station input,
+#station select {
+  width: 100%;
+}
+@media (max-width: 820px) {
+  #warehouse,
+  #assignLabel {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  body:not(.labelPrint) #warehouse,
+  body.labelPrint main > :not(#warehouse),
+  body.labelPrint #warehouse > :not(#station),
+  body.labelPrint #station > :not(#sticker) {
+    display: none !important;
+  }
+  body.labelPrint #warehouse,
+  body.labelPrint #station {
+    display: block !important;
+    border: none;
+    padding: 0;
+  }
+  body.labelPrint #sticker {
+    width: 90mm;
+    margin: auto;
+    border: 0;
+  }
+}
