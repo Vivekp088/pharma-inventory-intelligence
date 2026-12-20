@@ -4,3 +4,12 @@ __pycache__/
 .terraform/
 *.tfstate*
 *.tfvars
+
+.env
+.env.*
+!.env.example
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store

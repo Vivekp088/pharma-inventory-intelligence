@@ -1,5 +1,5 @@
 import unittest, sqlite3
-from stock import execute, connect, date
+from inventory.stock import execute, connect, date
 
 
 class Lots(unittest.TestCase):
