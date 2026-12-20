@@ -1,5 +1,13 @@
 # Pharma inventory intelligence
 
+## Repository layout
+
+- `inventory/` — Python implementation.
+- `tests/` — Python regression tests.
+- `web/` — existing browser experience.
+- Root Python launchers preserve the documented CLI commands.
+
+
 [Launch Lot Ledger](https://vivekp088.github.io/apps/inventory/) · [All applications](https://vivekp088.github.io/apps/)
 
 Reconcile stock, holds and expiry dates before allocating an order across lots.
