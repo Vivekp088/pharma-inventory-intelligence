@@ -21,10 +21,13 @@
     </header>
     <main>
       <small>WAREHOUSE OPERATIONS / LOCAL ERP SIMULATOR</small>
-      <h1>Lot Ledger</h1><div class="bar"><button class="primary" id="receive">+ Receive stock</button><button id="allocate">Allocate order</button><button id="holdLot">Hold / release</button><button id="demoStock">Practice lots</button></div>
+      <h1>Lot Ledger</h1>
+      <p id="scope"><strong>Warehouse practice</strong> · Work with sample lots in this browser.
+        Holds and releases change practice stock only. This tool has no GMP or clinical validation.
+        Keep these labels off real products.</p><div class="bar"><button class="primary" id="receive">+ Receive stock</button><button id="allocate">Allocate order</button><button id="holdLot">Hold / release</button><button id="demoStock">Practice lots</button></div>
 <div id="warehouse"><div><form id="scan" class="bar"><input name="code" aria-label="Scan barcode" placeholder="Scan a barcode or enter a lot ID" required><button>Locate</button></form><h2>Expiry plan</h2><p>Earliest expiry first. Held and expired stock is excluded from picking.</p><div id="bins"></div></div>
 <section id="station"><small>Label station / Code 128</small><form id="assignLabel"><label>Lot<select name="id" required></select></label><label>Barcode<input name="barcode" required maxlength="24"></label><button id="generate" type="button">Generate code</button><label>Storage bin<input name="bin" required placeholder="A-04"></label><label>Operator ID<input name="operator" required placeholder="TECH-01"></label><button class="primary">Assign label & bin</button></form>
-<div id="sticker"><b id="lotText"></b><svg id="barcode" role="img" aria-label="Lot barcode"></svg><div id="lotInfo"></div></div><button id="printLabel">Print label</button><button id="downloadLabel">Save SVG</button></section></div><output role="status" id="stockNote"></output>
+<div id="sticker"><strong>Practice only · No product release</strong><b id="lotText"></b><svg id="barcode" role="img" aria-label="Lot barcode"></svg><div id="lotInfo"></div></div><button id="printLabel">Print label</button><button id="downloadLabel">Save SVG</button></section></div><output role="status" id="stockNote"></output>
       <p id="desc">Reconcile stock, holds and expiry dates before allocating an order across lots.</p>
       <div id="stats"></div>
       <div class="layout">

@@ -56,3 +56,7 @@ Expect L1 −20, L2 −25 and 15 remaining. Replaying ORDER7 fails to prevent a 
 ## Design choices
 
 A write lock spans selection, allocation and ledger updates. Lot IDs are globally unique. Each order covers one SKU. Use `python stock.py --db example.db report` to select a database. No integrations, employee records, real products, credentials, electronic signatures or approval authority are included.
+
+## Scope of the warehouse exercise
+
+This is a local inventory simulation. Allocation, quarantine and release decisions apply to practice records. No warehouse systems are connected. The exercises provide no GMP or clinical validation. Practice barcodes and reports must stay separate from product labeling and release decisions.

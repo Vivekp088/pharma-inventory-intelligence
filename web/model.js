@@ -139,7 +139,7 @@ const model = {
     };
   },
   guide:
-    "Use fictional inventory. Allocation takes the earliest expiry first and skips held lots and lots expiring today or earlier. Short orders fail in full. Each order needs a unique reference. Educational use only.",
+    "Use practice inventory. Allocation takes the earliest expiry first and skips held lots and lots expiring today or earlier. Short orders fail in full. Each order needs a unique reference. Educational use only.",
   template: { id: "L1", sku: "BUFFER", units: 20, expires: "2035-03-01" },
   importAction: "add",
   example: () => [

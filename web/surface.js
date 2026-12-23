@@ -47,6 +47,8 @@
         format: "CODE128",
         height: 72,
         margin: 24,
+        text: "PRACTICE / " + r.barcode,
+        fontSize: 12,
       });
     }
   }
@@ -90,7 +92,7 @@
     );
   };
   $("#downloadLabel").onclick = () =>
-    saveFile("label.svg", new XMLSerializer().serializeToString($("#barcode")));
+    saveFile("practice-label.svg", new XMLSerializer().serializeToString($("#barcode")));
   $("#printLabel").onclick = () => {
     document.body.classList.add("labelPrint");
     print();

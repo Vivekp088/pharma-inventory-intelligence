@@ -41,3 +41,10 @@ test("earliest first", () => {
   assert.equal(rows[1].units, 15);
   assert.throws(() => next(release, issue, issue), /Duplicate/);
 });
+
+test("warehouse and label views identify the practice boundary", () => {
+  const html = fs.readFileSync(__dirname + "/index.html", "utf8");
+  assert.match(html, /no GMP or clinical validation/);
+  assert.match(html, /Practice only · No product release/);
+  assert.match(fs.readFileSync(__dirname + "/surface.js", "utf8"), /PRACTICE \/ /);
+});
