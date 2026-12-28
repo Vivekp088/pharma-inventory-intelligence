@@ -1,5 +1,7 @@
 # Pharma inventory intelligence
 
+[Held inventory and rollback · regression guide](CONTRIBUTING.md)
+
 ## Repository layout
 
 - `inventory/` — Python implementation.
